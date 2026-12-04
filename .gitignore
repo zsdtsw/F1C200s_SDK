@@ -1,2 +1,9 @@
+# 临时编译产出不提交
 _output_/
+
+# 客制化AI的skill不提交
 _skill_/
+
+# 之后不再提交这里的改动
+FW_project/
+SF_project/
