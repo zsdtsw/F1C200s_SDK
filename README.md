@@ -34,6 +34,8 @@ F1C200s_SDK/
 ./download_SDK.sh
 ```
 
+脚本会先用 `git ls-remote` 测试候选源（TUNA、kernel.org、GitHub、Gitee、GitLab、DENX 等）的响应时间，按由快到慢的顺序尝试拉取。
+
 生成包解压后的结构：
 
 ```text
@@ -49,8 +51,16 @@ F1C200s_SDK/
 
 ```bash
 FORCE=1 ./download_SDK.sh        # 覆盖已存在的 SDK.tar.gz
+PROBE_ONLY=1 ./download_SDK.sh   # 只测速并输出排序，不下载
 KEEP_STAGE=1 ./download_SDK.sh   # 保留 _output_/sdk_download
 DRY_RUN=1 ./download_SDK.sh      # 只打印执行计划
+PROBE_TIMEOUT=5 ./download_SDK.sh  # 单个源测速超时秒数，默认 20
+```
+
+强制使用单一源：
+
+```bash
+UBOOT_REPO=https://github.com/u-boot/u-boot.git ./download_SDK.sh
 ```
 
 默认版本可通过环境变量覆盖：
