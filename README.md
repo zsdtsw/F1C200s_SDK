@@ -16,6 +16,7 @@ F1C200s 项目的通用 SDK 集合，包含 U-Boot、Linux kernel、Buildroot ro
 ```text
 F1C200s_SDK/
 ├── FM_project/         # 固件工程
+├── HD_project/         # 硬件工程
 ├── SF_project/         # 软件工程
 ├── XFEL/               # SPI FLASH 烧录工具
 ├── toolchain/          # 交叉编译工具链
